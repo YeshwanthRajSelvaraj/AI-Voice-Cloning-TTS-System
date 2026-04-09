@@ -1,44 +1,49 @@
 # AI Voice Cloning TTS System
 
-A text-to-speech and voice cloning project built with Python and Coqui TTS.  
-This project demonstrates:
+![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
+![Coqui TTS](https://img.shields.io/badge/TTS-Coqui-orange)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-- AI-generated speech from text using a pretrained English TTS model.
-- Voice cloning from a user-provided audio sample using XTTS v2.
-- A simple interactive workflow originally developed in Google Colab.
+A Python-based voice synthesis project that supports:
+- standard AI text-to-speech generation
+- multilingual voice cloning from a reference sample
 
-## Features
+This repository includes both implementation code and project artifacts (sample inputs, outputs, and report).
 
-- **AI Voice Mode**: Convert typed text into natural-sounding speech.
-- **Voice Cloning Mode**: Generate speech in a cloned voice using a reference `.wav` or `.mp3` sample.
-- **Notebook + Script**: Includes both `.ipynb` and `.py` versions.
+## Key Features
+
+- **AI TTS Mode**: Generate natural speech from text with Coqui pretrained model.
+- **Voice Cloning Mode**: Clone voice style using a reference audio sample.
+- **CLI + Interactive Flow**: Use command-line arguments or guided prompt mode.
+- **Structured Repository**: Organized folders for source code, samples, outputs, and report.
 
 ## Project Structure
 
 ```text
 AI-Voice-Cloning-TTS-System/
+|-- AI Cloned Voice Output/
+|   |-- Cloned_Voice_MP3_Files/
+|   `-- Cloned_Voice_WAV_Files/
 |-- Code/
 |   |-- Voice_AI_TTS_System.ipynb
 |   `-- voice_ai_tts_system.py
 |-- Original Speech Sample/
-|   `-- (reference voice sample files)
-|-- AI Cloned Voice Output/
-|   `-- (generated audio outputs)
+|   `-- Original Audio Sample.mp4
 |-- Report/
-|   `-- (project report/documentation)
-|-- requirements.txt
+|   `-- TTS_VoiceCloning_ProjectReport.pdf
 |-- .gitignore
-`-- README.md
+|-- CONTRIBUTING.md
+|-- LICENSE
+|-- README.md
+`-- requirements.txt
 ```
 
 ## Tech Stack
 
 - Python 3.9+
 - [Coqui TTS](https://github.com/coqui-ai/TTS)
-- [gTTS](https://pypi.org/project/gTTS/)
-- Google Colab utilities (for upload/playback in notebook flow)
 
-## Setup
+## Getting Started
 
 1. Clone the repository:
    ```bash
@@ -46,7 +51,7 @@ AI-Voice-Cloning-TTS-System/
    cd AI-Voice-Cloning-TTS-System
    ```
 
-2. Create and activate a virtual environment (recommended):
+2. Create and activate a virtual environment:
    ```bash
    python -m venv .venv
    .venv\Scripts\activate
@@ -59,31 +64,44 @@ AI-Voice-Cloning-TTS-System/
 
 ## Usage
 
-Run the Python script:
-
+### 1) Interactive mode
 ```bash
 python "Code/voice_ai_tts_system.py"
 ```
 
-When prompted:
-- Enter `1` for default AI voice generation.
-- Enter `2` for voice cloning with a reference audio file.
+### 2) AI TTS mode (non-interactive)
+```bash
+python "Code/voice_ai_tts_system.py" --mode ai --text "Hello from AI TTS" --output "output_ai_voice.wav"
+```
 
-> Note: The current script contains notebook-style commands intended for Colab.  
-> For local runtime, use the notebook or adapt those commands to standard Python/pip execution.
+### 3) Voice cloning mode (non-interactive)
+```bash
+python "Code/voice_ai_tts_system.py" --mode clone --text "This is my cloned voice" --speaker-wav "path/to/reference.wav" --output "output_cloned_voice.wav" --language en
+```
 
-## Output
+### Optional GPU flag
+Add `--gpu` to enable GPU inference when available.
 
-- AI voice output is saved as: `output_ai_voice.wav`
-- Cloned voice output is saved as: `output_cloned_voice.wav`
+## Outputs
 
-## Future Improvements
+- AI mode default output: `output_ai_voice.wav`
+- Clone mode default output: `output_cloned_voice.wav`
 
-- Refactor notebook-style script into production-ready Python modules.
-- Add CLI arguments for non-interactive usage.
-- Add automated tests and quality checks.
-- Add a lightweight web UI (e.g., Streamlit or Gradio).
+## Roadmap
+
+- Add automated tests for core generation flows.
+- Add configuration file support for model selection.
+- Add a simple web interface (Streamlit/Gradio).
+- Add CI checks for formatting and linting.
+
+## Contributing
+
+Contributions are welcome. Please read `CONTRIBUTING.md` before opening pull requests.
+
+## License
+
+This project is licensed under the MIT License. See `LICENSE` for details.
 
 ## Author
 
-Maintained by **Pavithra Nagarajan**.
+**Pavithra Nagarajan**
