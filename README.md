@@ -1,23 +1,27 @@
-# AI Voice Cloning TTS System
+# AI Voice Cloning & TTS System
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
 ![Coqui TTS](https://img.shields.io/badge/TTS-Coqui-orange)
-![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
 
-A Python-based voice synthesis project that supports:
-- standard AI text-to-speech generation
-- multilingual voice cloning from a reference sample
+**Text-to-speech (TTS) and speaker-style voice cloning** using [Coqui TTS](https://github.com/coqui-ai/TTS).  
+Generate natural speech from text, or synthesize new speech in a voice similar to a short reference recording.
 
-This repository includes both implementation code and project artifacts (sample inputs, outputs, and report).
+---
 
-## Key Features
+## Overview
 
-- **AI TTS Mode**: Generate natural speech from text with Coqui pretrained model.
-- **Voice Cloning Mode**: Clone voice style using a reference audio sample.
-- **CLI + Interactive Flow**: Use command-line arguments or guided prompt mode.
-- **Structured Repository**: Organized folders for source code, samples, outputs, and report.
+| Capability | Description |
+|------------|-------------|
+| **AI TTS** | Pretrained English model for clear speech from plain text. |
+| **Voice cloning** | Multilingual XTTS-style cloning from a reference `.wav` (or compatible audio). |
+| **Workflows** | **CLI** (scriptable) and **interactive** prompts for quick experiments. |
 
-## Project Structure
+This repository includes source code (`Code/`), sample assets, generated demo outputs, and a project report (`Report/`).
+
+---
+
+## Repository layout
 
 ```text
 AI-Voice-Cloning-TTS-System/
@@ -38,70 +42,107 @@ AI-Voice-Cloning-TTS-System/
 `-- requirements.txt
 ```
 
-## Tech Stack
+---
 
-- Python 3.9+
-- [Coqui TTS](https://github.com/coqui-ai/TTS)
+## Tech stack
 
-## Getting Started
+- **Python** 3.9+
+- **Coqui TTS** — pretrained TTS and XTTS-style cloning APIs
 
-1. Clone the repository:
+---
+
+## Prerequisites
+
+- Python 3.9 or newer  
+- Sufficient disk space for model downloads (first run may download large checkpoints)  
+- Optional: NVIDIA GPU + CUDA for faster inference (`--gpu`)
+
+---
+
+## Installation
+
+1. **Clone** this repository:
+
    ```bash
-   git clone https://github.com/PavithraNagarajan07/AI-Voice-Cloning-TTS-System.git
+   git clone https://github.com/YeshwanthRajSelvaraj/AI-Voice-Cloning-TTS-System.git
    cd AI-Voice-Cloning-TTS-System
    ```
 
-2. Create and activate a virtual environment:
+2. **Create a virtual environment** (recommended):
+
    ```bash
    python -m venv .venv
    .venv\Scripts\activate
    ```
 
-3. Install dependencies:
+3. **Install dependencies**:
+
    ```bash
    pip install -r requirements.txt
    ```
 
+---
+
 ## Usage
 
-### 1) Interactive mode
+### Interactive mode
+
 ```bash
 python "Code/voice_ai_tts_system.py"
 ```
 
-### 2) AI TTS mode (non-interactive)
+Follow the prompts: choose AI voice or cloning, then paths and text as requested.
+
+### AI TTS (non-interactive)
+
 ```bash
 python "Code/voice_ai_tts_system.py" --mode ai --text "Hello from AI TTS" --output "output_ai_voice.wav"
 ```
 
-### 3) Voice cloning mode (non-interactive)
+### Voice cloning (non-interactive)
+
+Use a clear reference recording (`.wav` recommended):
+
 ```bash
 python "Code/voice_ai_tts_system.py" --mode clone --text "This is my cloned voice" --speaker-wav "path/to/reference.wav" --output "output_cloned_voice.wav" --language en
 ```
 
-### Optional GPU flag
-Add `--gpu` to enable GPU inference when available.
+### GPU
+
+Append `--gpu` if you want the library to use a GPU when available.
+
+---
 
 ## Outputs
 
-- AI mode default output: `output_ai_voice.wav`
-- Clone mode default output: `output_cloned_voice.wav`
+| Mode | Typical output file |
+|------|---------------------|
+| AI TTS | `output_ai_voice.wav` (or path passed to `--output`) |
+| Clone | `output_cloned_voice.wav` (or path passed to `--output`) |
+
+---
 
 ## Roadmap
 
-- Add automated tests for core generation flows.
-- Add configuration file support for model selection.
-- Add a simple web interface (Streamlit/Gradio).
-- Add CI checks for formatting and linting.
+- Automated tests for CLI flows  
+- Config file for model and language defaults  
+- Optional web UI (e.g. Streamlit or Gradio)  
+- CI for lint/format checks  
+
+---
 
 ## Contributing
 
-Contributions are welcome. Please read `CONTRIBUTING.md` before opening pull requests.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for branch workflow and PR expectations.
+
+---
 
 ## License
 
-This project is licensed under the MIT License. See `LICENSE` for details.
+This project is released under the **MIT License**. See [LICENSE](LICENSE).
+
+---
 
 ## Author
 
-**Pavithra Nagarajan**
+**Yeshwanth Raj Selvaraj** · [GitHub @YeshwanthRajSelvaraj](https://github.com/YeshwanthRajSelvaraj)
