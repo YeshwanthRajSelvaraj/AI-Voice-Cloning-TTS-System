@@ -4,7 +4,7 @@
 ![Coqui TTS](https://img.shields.io/badge/TTS-Coqui-orange)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 
-**Text-to-speech (TTS) and speaker-style voice cloning** using [Coqui TTS](https://github.com/coqui-ai/TTS).  
+**Text-to-speech (TTS) and speaker-style voice cloning** using [Coqui TTS](https://github.com/coqui-ai/TTS).
 Generate natural speech from text, or synthesize new speech in a voice similar to a short reference recording.
 
 ---
@@ -53,8 +53,8 @@ AI-Voice-Cloning-TTS-System/
 
 ## Prerequisites
 
-- Python 3.9 or newer  
-- Sufficient disk space for model downloads (first run may download large checkpoints)  
+- Python 3.11 in an isolated environment
+- Sufficient disk space for model downloads (first run may download large checkpoints)
 - Optional: NVIDIA GPU + CUDA for faster inference (`--gpu`)
 
 ---
@@ -82,6 +82,20 @@ AI-Voice-Cloning-TTS-System/
    ```
 
 ---
+
+## Smoke check
+
+After installation, run `python Code/voice_ai_tts_system.py --help`. Start with AI mode and a short sentence. Confirm that the requested WAV file is created and audible. The initial model download requires network access and disk space. Use only recordings you own or have permission to synthesize.
+
+```mermaid
+flowchart LR
+    Arguments[CLI arguments] --> Mode{Mode}
+    Mode -->|ai| Standard[Tacotron2 DDC]
+    Mode -->|clone| Multi[XTTS v2]
+    Reference[Authorized speaker WAV] --> Multi
+    Standard --> Audio[Output WAV]
+    Multi --> Audio
+```
 
 ## Usage
 
@@ -124,10 +138,10 @@ Append `--gpu` if you want the library to use a GPU when available.
 
 ## Roadmap
 
-- Automated tests for CLI flows  
-- Config file for model and language defaults  
-- Optional web UI (e.g. Streamlit or Gradio)  
-- CI for lint/format checks  
+- Automated tests for CLI flows
+- Config file for model and language defaults
+- Optional web UI (e.g. Streamlit or Gradio)
+- CI for lint/format checks
 
 ---
 
