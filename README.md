@@ -160,3 +160,7 @@ This project is released under the **MIT License**. See [LICENSE](LICENSE).
 ## Author
 
 **Yeshwanth Raj Selvaraj** · [GitHub @YeshwanthRajSelvaraj](https://github.com/YeshwanthRajSelvaraj)
+
+---
+
+If you find this project useful, please consider giving it a ⭐ star!
